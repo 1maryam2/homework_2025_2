@@ -8,10 +8,12 @@
  * // returns ["tree", "tea", "garden", "orange", "sun"]
  * sortByLength(["sun", "tea", "tree", "garden", "orange"]);
  * 
+ * @throws {TypeError} - был передан не массив строк
+ * 
  * @returns {string[]} - отсортированный массив
  */
-const sortByLength = function(array) {
-    return array.sort((a, b) =>
+const sortByLength = (array) => {
+    return [...array].sort((a, b) =>
         a.length - b.length || a.localeCompare(b)
     );
 }
