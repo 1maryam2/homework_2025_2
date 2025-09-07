@@ -13,6 +13,9 @@
  * @returns {string[]} - отсортированный массив
  */
 const sortByLength = (array) => {
+    if (!Array.isArray(array)) {
+        throw new TypeError('Должен поступить массив строк');
+    }
     return [...array].sort((a, b) =>
         a.length - b.length || a.localeCompare(b)
     );
